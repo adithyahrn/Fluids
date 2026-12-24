@@ -1,0 +1,7 @@
+FluidMotionApp/build/
+FluidMotionApp/*.jks
+*.keystore
+*.apk
+*.zip
+.DS_Store
+*.log

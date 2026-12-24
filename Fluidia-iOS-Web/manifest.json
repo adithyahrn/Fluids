@@ -1,0 +1,14 @@
+{
+  "name": "Fluidia — Fluid, Particles & Calm Timer",
+  "short_name": "Fluidia",
+  "description": "Interactive touch-sensitive fluid motion, pure particle physics, walls, fireworks, and calm focus timer/stopwatch.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#04050B",
+  "theme_color": "#04050B",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

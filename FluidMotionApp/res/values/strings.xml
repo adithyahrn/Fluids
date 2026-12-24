@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fluidia</string>
+    <string name="wallpaper_label">Fluidia Live Fluid</string>
+    <string name="wallpaper_description">Interactive touch-sensitive GPU fluid motion particles with custom colors, physics, obstacles, and presets.</string>
+</resources>
