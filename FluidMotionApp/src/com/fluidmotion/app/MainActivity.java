@@ -295,7 +295,7 @@ public class MainActivity extends Activity implements SensorEventListener, Contr
             lastBottomInsetPx = bot;
             controlPanel.setBottomInset(bot);
             homeMenu.setSafeInsets(top, bot);
-            timerOverlay.setPadding(0, top, 0, bot);
+            timerOverlay.setSafeInsets(top, bot);
             return insets;
         });
 

@@ -171,6 +171,12 @@ public class ControlPanelView extends LinearLayout {
         tabScroll.addView(tabBar);
         addView(tabScroll, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
+        View tabDivider = new View(ctx);
+        tabDivider.setBackgroundColor(0x16EFECE4);
+        LayoutParams divLp = new LayoutParams(LayoutParams.MATCH_PARENT, 1);
+        divLp.bottomMargin = dp(4);
+        addView(tabDivider, divLp);
+
         // Scrollable Tab Content
         contentScroll = new ScrollView(ctx);
         contentScroll.setVerticalScrollBarEnabled(false);

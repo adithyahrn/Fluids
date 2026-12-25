@@ -86,6 +86,7 @@ public class HomeMenuView extends View implements Choreographer.FrameCallback {
     private final Paint stoneText = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint stoneSub = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint ripplePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private boolean running = false;
     private long lastNs = 0L;
@@ -344,12 +345,22 @@ public class HomeMenuView extends View implements Choreographer.FrameCallback {
             c.drawCircle(rp.x, rp.y, rp.r, ripplePaint);
         }
 
-        // Centered serif wordmark
+        // Subtle breathing ambient halo behind the wordmark
         float tx = w * 0.5f + titleOx;
         float ty = titleAnchorY + titleOy;
+        float haloPulse = 0.5f + 0.5f * (float) Math.sin(time * 0.85f);
+        float haloR = dp(128) + dp(12) * haloPulse;
+        haloPaint.setShader(new android.graphics.RadialGradient(
+                tx, ty - dp(10), haloR,
+                new int[]{Color.argb(Math.round((16 + 10 * haloPulse)), 239, 236, 228), 0x00EFECE4},
+                new float[]{0.0f, 1.0f},
+                android.graphics.Shader.TileMode.CLAMP));
+        c.drawCircle(tx, ty - dp(10), haloR, haloPaint);
+
+        // Centered serif wordmark
         c.drawText("Fluidia", tx, ty, titlePaint);
         float lineY = ty + dp(18);
-        c.drawLine(tx - dp(18), lineY, tx + dp(18), lineY, linePaint);
+        c.drawLine(tx - dp(20), lineY, tx + dp(20), lineY, linePaint);
 
         // Floating river-stone menu items
         for (Stone s : stones) {
@@ -368,13 +379,18 @@ public class HomeMenuView extends View implements Choreographer.FrameCallback {
                 stoneStroke.setColor(0x70EFECE4);
             } else if (s.primary) {
                 stoneFill.setColor(0x280E1015);
-                stoneStroke.setColor(0x40EFECE4);
+                stoneStroke.setColor(0x42EFECE4);
             } else {
                 stoneFill.setColor(0x1E0E1015);
-                stoneStroke.setColor(0x28EFECE4);
+                stoneStroke.setColor(0x2AEFECE4);
             }
             c.drawRoundRect(s.rect, rad, rad, stoneFill);
             c.drawRoundRect(s.rect, rad, rad, stoneStroke);
+
+            // Whisper-soft top rim highlight like smooth frosted glass
+            linePaint.setColor(s.pressed ? 0x55EFECE4 : (s.primary ? 0x2AEFECE4 : 0x1AEFECE4));
+            c.drawLine(-hw * 0.42f, -hh + dp(1.2f), hw * 0.42f, -hh + dp(1.2f), linePaint);
+            linePaint.setColor(0x3AEFECE4);
 
             stoneText.setTextSize(sp(s.primary ? 17.5f : (s.sub != null ? 15f : 13f)));
             stoneText.setColor(s.primary ? 0xF4F2EFE8 : 0xE2EAE7DF);

@@ -8,7 +8,7 @@ A calm, touch-sensitive fluid motion and particle simulation app for **Android**
 - **Touch & Multi-Touch Physics:** Particles spawn right under your finger on tap/drag and follow swipe velocity. Supports `Swirl`, `Dye`, `Pull`, `Push`, `Spin`, `Wall`, `Erase`, and `Place` modes.
 - **CPU/VBO Particle Engine:** Up to 6,000 particles (`Dot`, `Streak`, `Bubble`, `Diamond`, `Star`, `Triangle`) with curl-noise drift, wall/text bounce, symmetry mirrors (`X`, `Y`, `Quad`, `6x Kaleido`), and automatic fallback from `GL_RGBA16F` to `GL_RGBA8` to VBO-only particles.
 - **Walls & Field Objects:** Draw freehand walls, lines, circles, rectangles, custom text obstacles, or a pinball arena. Place up to 16 field objects (Emitter, Fan, Vortex CW/CCW, Attractor, Repulsor, Black Hole).
-- **Zen Home & Timer:** Responsive floating river-stone menu with critically damped spring physics and haptics, plus a **Timer / Stopwatch** mode with breathing guides (`4-4-4-4`, `4-7-8`), laps, and chime.
+- **Zen Home & Timer:** Responsive floating river-stone menu with critically damped spring physics, haptics, and subtle ambient halo, plus a centered **Timer / Stopwatch** watch-face dial with breathing guides (`4-4-4-4`, `4-7-8`, `5-5`), echo ripples, intention label, Dim vignette, Chime toggle, Quiet mode, and Stopwatch lap card.
 - **Customization:** Background/fluid/particle/wall color pickers, brightness & opacity sliders, viscosity, vorticity, diffusion, pressure, buoyancy, gravity, turbulence, built-in and custom presets, screenshots, Zen mode, and mic audio-reactive mode.
 - **Android Live Wallpaper:** Interactive live wallpaper sharing your active preset, with multi-touch particle spawning and tilt/shake support.
 
